@@ -5,6 +5,14 @@ Read `docs/PLAN.md` before starting any work. It is the source of truth for arch
 ## What this is
 A personal, scheduled, multi-agent job finder driven by the owner's master resume. Python backend (FastAPI + Celery + Postgres/pgvector), React PWA frontend, deployed with Docker Compose on an Oracle Always Free VM.
 
+## Current state (read first)
+- M1–M9 are done and on `main` (GitHub: riddhii18/jobradar). Work on `main` or a short feature branch.
+- It runs in **laptop mode**: `docker compose up -d --build`, app at http://localhost, `BIND_ADDRESS=127.0.0.1`, `LOGIN_REQUIRED=false` (no login; `app/local_guard.py` blocks other hosts and cross-site writes). Guide: `docs/run-locally.md`. The Oracle setup (`docs/deploy-oracle.md`) is kept for later; phone access is postponed.
+- Checks before saying something works: in `backend/`: `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q`; in `frontend/`: `npm run lint`, `npm test`, `npm run build`. Docker verification write-ups: `docs/verification-m5.md`, `docs/verification-m9.md`.
+- Gotcha: LiteLLM loads the project `.env` on import, so tests pin env values in `backend/tests/conftest.py`. Pin any new setting whose local value would change test behaviour.
+- Possible next work (only when asked): phase 2 Apply agent (LangGraph, the user approves each submit), phase 3 resume tailoring, tuning score weights once there are ratings.
+- Only one AI tool should edit this repo at a time (Cursor or Claude Code), to avoid overwriting each other.
+
 ## How to work
 - Build **one milestone at a time** (M1, M2, … in `docs/PLAN.md`). Don't start the next milestone unless asked.
 - When a milestone is finished, tick it in **Progress** below and add a 1–2 line note.
