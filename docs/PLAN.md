@@ -22,8 +22,8 @@ Applying (Apply agent) is **phase 2**. Resume tailoring is **phase 3**. The proj
 | Fetching | httpx (sync client; parallelism comes from Celery tasks) via a polite client (robots.txt, per-host rate limit, retries), Playwright (Python, headless Chromium in the worker image) for custom careers pages |
 | Phase 2 agent | LangGraph, with a human-approval interrupt before submit |
 | Frontend | React + Vite + TypeScript PWA (Tailwind, shadcn/ui), installable from iOS Safari, web push (VAPID, `pywebpush`) |
-| Hosting | Oracle Cloud Always Free ARM VM, Docker Compose, Caddy (HTTPS), DuckDNS domain |
-| Auth | Single user: email + strong password (argon2), long-lived HTTP-only session cookie |
+| Hosting | **Now: laptop mode** (Docker Desktop on the owner's laptop, http://localhost only, `BIND_ADDRESS=127.0.0.1`; see `docs/run-locally.md`). Ready for later: Oracle Cloud Always Free ARM VM, Docker Compose, Caddy (HTTPS), DuckDNS domain (`docs/deploy-oracle.md`). Phone access is postponed. |
+| Auth | **Laptop mode: no login** (`LOGIN_REQUIRED=false`, only with `BIND_ADDRESS=127.0.0.1`), protected by a Host allowlist (DNS rebinding) and cross-site write blocking (`app/local_guard.py`). Server mode: single user, email + strong password (argon2), long-lived HTTP-only session cookie |
 | LinkedIn | Share → Apple Shortcut → API (link + pasted text), and LinkedIn alerts forwarded to a second Gmail, read over IMAP with an app password the user configures |
 | Job types | Full-time only |
 | Matching mode default | Balanced (stretch up to +2 years, ~10 exploration picks per run) |

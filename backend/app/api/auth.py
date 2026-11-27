@@ -55,4 +55,4 @@ def logout(
 
 @router.get("/me", response_model=UserOut)
 def me(user: CurrentUser):
-    return user
+    return UserOut(id=user.id, email=user.email, login_required=get_settings().login_required)

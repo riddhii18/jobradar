@@ -1,6 +1,19 @@
 # 10 · Hosting and deployment
 
-### Q: Where does it run?
+### Q: Where does it actually run today?
+On my own laptop, in Docker Desktop: the same production compose file, with three `.env` settings changed (`BIND_ADDRESS=127.0.0.1` so only my laptop can open it, `SITE_ADDRESS=:80` for plain http://localhost, and `COOKIE_SECURE=false` because there's no HTTPS on localhost). It's a deliberate trade-off: $0, no public attack surface, and my resume never leaves my machine except for LLM calls. The cost is availability: schedules only run while the laptop is on. If it was asleep at a scheduled time, the scheduler runs once when it wakes (the `tick` compares the cron's next time after `last_run_at` with now), so I never get a pile of duplicate runs. The cloud setup below is fully prepared, so moving to 24/7 is a config change, not a rewrite.
+
+### Q: There's no login on your laptop. Isn't that insecure?
+Turning the login off (`LOGIN_REQUIRED=false`) is only allowed together with listening on `127.0.0.1`, so no other device can connect. The remaining risk is the browser itself: any website I visit can make my browser send requests to `http://localhost`. Two checks in `app/local_guard.py` replace the login:
+- **DNS rebinding:** a malicious site can point its own domain at 127.0.0.1 so the browser treats my API as "same origin" and lets it read responses. The browser still sends that site's domain in the `Host` header, so the API only answers `localhost` / `127.0.0.1`.
+- **Cross-site writes (CSRF):** another site can't read my API, but it could still make the browser send a POST. For POST/PUT/PATCH/DELETE the API rejects requests whose `Origin` is another site or whose `Sec-Fetch-Site` is `cross-site`.
+
+Reads from other sites are already blocked by the browser's same-origin policy (I send no CORS headers). On a server, the login comes back with one setting.
+
+### Q: Why did you build a deployment you don't use?
+To keep the option open and to separate "the app" from "where it runs". The containers, healthchecks, backups and security headers are identical in both places; only the host and three settings change. That's the point of twelve-factor-style config: the environment decides, not the code.
+
+### Q: Where would it run in the cloud?
 On an **Oracle Cloud Always Free** ARM VM (up to 4 CPUs and 24 GB RAM). Everything runs in **Docker Compose**: Postgres, Redis, the API, Celery workers, Celery Beat, Caddy and a backup container, plus Ollama as an optional compose profile. It runs 24/7 at $0 and doesn't depend on my laptop. The VM is ARM (Ampere), so every image I use is multi-arch and PyTorch comes from the CPU-only wheel index, which has `aarch64` builds.
 
 ### Q: Why not AWS, GCP, Render or Railway?

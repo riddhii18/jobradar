@@ -37,10 +37,18 @@ export default function More({ user, onLogout }: { user: User; onLogout: () => v
           ))}
         </ul>
       </Card>
-      <p className="mt-6 text-center text-sm text-slate-500">Signed in as {user.email}</p>
-      <Button className="mt-2 w-full" onClick={logout}>
-        Sign out
-      </Button>
+      {user.login_required ? (
+        <>
+          <p className="mt-6 text-center text-sm text-slate-500">Signed in as {user.email}</p>
+          <Button className="mt-2 w-full" onClick={logout}>
+            Sign out
+          </Button>
+        </>
+      ) : (
+        <p className="mt-6 text-center text-sm text-slate-500">
+          Laptop mode: no login, only this computer can open JobRadar.
+        </p>
+      )}
     </>
   );
 }

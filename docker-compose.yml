@@ -27,6 +27,8 @@ x-backend: &backend
     DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
     REDIS_URL: redis://redis:6379/0
     COOKIE_SECURE: ${COOKIE_SECURE:-true}
+    LOGIN_REQUIRED: ${LOGIN_REQUIRED:-true}
+    LOCAL_HOSTS: ${LOCAL_HOSTS:-localhost,127.0.0.1,[::1]}
     ENABLE_API_DOCS: ${ENABLE_API_DOCS:-false}
     SESSION_DAYS: ${SESSION_DAYS:-30}
     LOGIN_MAX_FAILURES: ${LOGIN_MAX_FAILURES:-5}
@@ -150,9 +152,11 @@ services:
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-:80}
     ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp" # HTTP/3
+      # BIND_ADDRESS=127.0.0.1 (laptop mode) = only this computer can open the app.
+      # On a server, leave it unset so the internet can reach Caddy.
+      - "${BIND_ADDRESS:-0.0.0.0}:80:80"
+      - "${BIND_ADDRESS:-0.0.0.0}:443:443"
+      - "${BIND_ADDRESS:-0.0.0.0}:443:443/udp" # HTTP/3
     volumes:
       - caddy_data:/data # certificates and ACME account: keep it, or Let's Encrypt rate limits bite
       - caddy_config:/config

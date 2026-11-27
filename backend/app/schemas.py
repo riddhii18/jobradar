@@ -17,6 +17,8 @@ class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
     email: str
+    # False in laptop mode, so the app hides "Sign out".
+    login_required: bool = True
 
 
 def _check_cron(value: str) -> str:

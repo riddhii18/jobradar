@@ -16,6 +16,7 @@ from app.api import (
 )
 from app.api.deps import DB
 from app.config import get_settings
+from app.local_guard import LocalGuardMiddleware
 
 # API docs only when asked for (ENABLE_API_DOCS=true, set by the dev compose file).
 _docs = get_settings().enable_api_docs
@@ -26,6 +27,9 @@ app = FastAPI(
     redoc_url="/redoc" if _docs else None,
     openapi_url="/openapi.json" if _docs else None,
 )
+
+# Laptop mode (no login): only answer localhost and reject cross-site writes. No-op otherwise.
+app.add_middleware(LocalGuardMiddleware)
 
 app.include_router(auth.router)
 app.include_router(schedules.router)

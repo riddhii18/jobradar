@@ -7,6 +7,10 @@ _tmp = tempfile.mkdtemp()
 os.environ["DATABASE_URL"] = f"sqlite:///{os.path.join(_tmp, 'test.db')}"
 os.environ["CELERY_ALWAYS_EAGER"] = "true"
 os.environ["COOKIE_SECURE"] = "false"
+# LiteLLM calls load_dotenv() on import, which pulls the project's .env into os.environ
+# (without overriding what's already set). Pin settings whose .env value would change
+# behaviour, so tests don't depend on the developer's local .env.
+os.environ["LOGIN_REQUIRED"] = "true"
 os.environ["UPLOAD_DIR"] = os.path.join(_tmp, "uploads")
 os.environ["LLM_MODEL"] = "gemini/gemini-3.1-flash-lite"
 os.environ["LLM_FALLBACK_MODEL"] = "ollama/qwen2.5:3b"

@@ -10,8 +10,11 @@ M1–M9 are done: API, login, migrations, Celery worker and scheduler, CI, resum
 
 Contains information from the O\*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licence (modified extract in `backend/app/taxonomy/data/`). O\*NET is a trademark of USDOL/ETA.
 
-## Run locally
-Needs Docker Desktop.
+## Use it on your laptop (current setup)
+Daily use runs on my own laptop in laptop mode: only this computer can open it, at http://localhost. Step-by-step guide: [docs/run-locally.md](docs/run-locally.md). The Oracle server setup ([docs/deploy-oracle.md](docs/deploy-oracle.md)) stays ready for 24/7 runs and phone access later.
+
+## Develop locally
+Needs Docker Desktop. The dev files add live code reload and open the API on port 8000.
 
 ```powershell
 Copy-Item .env.example .env   # then set POSTGRES_PASSWORD and GEMINI_API_KEY

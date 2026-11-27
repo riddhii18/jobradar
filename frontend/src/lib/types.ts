@@ -3,6 +3,8 @@
 export interface User {
   id: number;
   email: string;
+  /** false in laptop mode (no login): the app skips the login screen and hides Sign out. */
+  login_required: boolean;
 }
 
 export interface JobSummary {

@@ -15,6 +15,12 @@ class Settings(BaseSettings):
     # Login sessions
     session_days: int = 30
     cookie_secure: bool = True  # set False only for local http:// development
+    # False = laptop mode: no login screen; everything belongs to one local user. Only safe
+    # when the app listens on 127.0.0.1 (BIND_ADDRESS); app/local_guard.py adds the
+    # browser-side protections that replace the login.
+    login_required: bool = True
+    # Host names the app answers to when login is off (blocks DNS-rebinding attacks).
+    local_hosts: str = "localhost,127.0.0.1,[::1]"
     # Login rate limit: this many failed logins from one IP address within the window
     # blocks that address until the oldest failure falls out of the window.
     login_max_failures: int = 5
