@@ -1,0 +1,30 @@
+{
+ "_note": "Written from the provider's API documentation for tests; not recorded (see the collector docstring).",
+ "totalCount": 2,
+ "jobs": [
+  {
+   "id": -812345678901234567,
+   "title": "<b>Backend</b> Engineer",
+   "location": "Austin, TX",
+   "snippet": "&nbsp;...build <b>Python</b> services...",
+   "salary": "$90k - $110k",
+   "source": "greenhouse.io",
+   "type": "Full-time",
+   "link": "https://jooble.org/desc/-812345678901234567?ckey=python",
+   "company": "Widget Labs",
+   "updated": "2026-11-24T00:00:00.0000000"
+  },
+  {
+   "id": 512345678901234567,
+   "title": "Platform Engineer",
+   "location": "Remote",
+   "snippet": "Kubernetes and Go...",
+   "salary": "",
+   "source": "lever.co",
+   "type": "",
+   "link": "https://jooble.org/desc/512345678901234567",
+   "company": "Acme Corp",
+   "updated": "2026-11-22T00:00:00.0000000"
+  }
+ ]
+}

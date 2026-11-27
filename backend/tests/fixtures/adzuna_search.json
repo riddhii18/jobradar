@@ -1,0 +1,46 @@
+{
+ "_note": "Written from the provider's API documentation for tests; not recorded (see the collector docstring).",
+ "count": 2,
+ "mean": 120000,
+ "results": [
+  {
+   "id": "4912345678",
+   "title": "Junior Python Developer",
+   "description": "We need a Python developer for our Django APIs...",
+   "created": "2026-11-24T08:00:00Z",
+   "company": {
+    "display_name": "Widget Labs"
+   },
+   "location": {
+    "display_name": "Austin, Travis County",
+    "area": [
+     "US",
+     "Texas",
+     "Travis County",
+     "Austin"
+    ]
+   },
+   "redirect_url": "https://www.adzuna.com/land/ad/4912345678?se=abc&v=def",
+   "salary_min": 85000,
+   "salary_max": 105000,
+   "salary_is_predicted": "0",
+   "contract_time": "full_time"
+  },
+  {
+   "id": "4912345679",
+   "title": "Software Engineer I",
+   "description": "Entry level role...",
+   "created": "2026-11-23T08:00:00Z",
+   "company": {
+    "display_name": "Acme Corp"
+   },
+   "location": {
+    "display_name": "Remote"
+   },
+   "redirect_url": "https://www.adzuna.com/land/ad/4912345679",
+   "salary_min": 97000.5,
+   "salary_max": 97000.5,
+   "salary_is_predicted": "1"
+  }
+ ]
+}

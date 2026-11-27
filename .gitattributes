@@ -1,0 +1,9 @@
+# Shell scripts run on Linux servers and in containers: always LF line endings,
+# even when the repo is checked out on Windows.
+*.sh text eol=lf
+
+# Binary files: never convert line endings
+*.pdf binary
+*.png binary
+*.ico binary
+*.jpg binary

@@ -1,0 +1,235 @@
+# JobRadar services. This base file is the production setup (see docs/deploy-oracle.md).
+# Server:            docker compose up -d --build
+# Local development: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+#                    (app at http://localhost, API docs at http://localhost:8000/docs)
+#
+# Optional services are compose profiles, switched on with COMPOSE_PROFILES in .env:
+#   llm      Ollama + a local Qwen model, the fallback when Gemini fails
+#   duckdns  keeps the DuckDNS name pointing at this server's IP
+#
+# Only Caddy (web) publishes ports. Everything else is reachable only inside the Docker network.
+# Every image used here is multi-arch (linux/amd64 and linux/arm64 for the Oracle Ampere VM).
+
+# Log rotation for every container: at most 3 files of 10 MB each, so logs can't fill the disk.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-backend: &backend
+  build:
+    context: ./backend
+    target: app # the worker uses the `worker` target (adds headless Chromium)
+  restart: unless-stopped
+  logging: *logging
+  environment:
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    REDIS_URL: redis://redis:6379/0
+    COOKIE_SECURE: ${COOKIE_SECURE:-true}
+    ENABLE_API_DOCS: ${ENABLE_API_DOCS:-false}
+    SESSION_DAYS: ${SESSION_DAYS:-30}
+    LOGIN_MAX_FAILURES: ${LOGIN_MAX_FAILURES:-5}
+    LOGIN_WINDOW_SECONDS: ${LOGIN_WINDOW_SECONDS:-900}
+    MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-5}
+    LLM_MODEL: ${LLM_MODEL:-gemini/gemini-3.1-flash-lite}
+    LLM_FALLBACK_MODEL: ${LLM_FALLBACK_MODEL-ollama/qwen2.5:3b}
+    LLM_MONTHLY_BUDGET_USD: ${LLM_MONTHLY_BUDGET_USD:-5}
+    LLM_MIN_INTERVAL_SECONDS: ${LLM_MIN_INTERVAL_SECONDS:-4}
+    LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
+    OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-180}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    OLLAMA_API_BASE: ${OLLAMA_API_BASE:-http://ollama:11434}
+    CRAWLER_CONTACT: ${CRAWLER_CONTACT:-}
+    DISCOVERY_VERIFY_BATCH: ${DISCOVERY_VERIFY_BATCH:-100}
+    COMMONCRAWL_MAX_NEW: ${COMMONCRAWL_MAX_NEW:-500}
+    COMMONCRAWL_MAX_PAGES: ${COMMONCRAWL_MAX_PAGES:-30}
+    COMMONCRAWL_MIN_INTERVAL_SECONDS: ${COMMONCRAWL_MIN_INTERVAL_SECONDS:-5}
+    GITHUB_NEWGRAD_ENABLED: ${GITHUB_NEWGRAD_ENABLED:-true}
+    FEED_MAX_QUERIES: ${FEED_MAX_QUERIES:-3}
+    ADZUNA_APP_ID: ${ADZUNA_APP_ID:-}
+    ADZUNA_APP_KEY: ${ADZUNA_APP_KEY:-}
+    ADZUNA_COUNTRY: ${ADZUNA_COUNTRY:-us}
+    JOOBLE_API_KEY: ${JOOBLE_API_KEY:-}
+    USAJOBS_API_KEY: ${USAJOBS_API_KEY:-}
+    USAJOBS_EMAIL: ${USAJOBS_EMAIL:-}
+    IMAP_HOST: ${IMAP_HOST:-}
+    IMAP_PORT: ${IMAP_PORT:-993}
+    IMAP_USER: ${IMAP_USER:-}
+    IMAP_APP_PASSWORD: ${IMAP_APP_PASSWORD:-}
+    IMAP_FOLDER: ${IMAP_FOLDER:-INBOX}
+    LINKEDIN_ALERT_SENDERS: ${LINKEDIN_ALERT_SENDERS:-jobalerts-noreply@linkedin.com,jobs-noreply@linkedin.com}
+    IMAP_MAX_MESSAGES: ${IMAP_MAX_MESSAGES:-50}
+    VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+    VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+    VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+    CAREER_PAGE_MAX_PAGES: ${CAREER_PAGE_MAX_PAGES:-3}
+    CAREER_PAGE_MAX_CHARS: ${CAREER_PAGE_MAX_CHARS:-24000}
+    CAREER_PAGE_MIN_INTERVAL_SECONDS: ${CAREER_PAGE_MIN_INTERVAL_SECONDS:-10}
+    CAREER_PAGE_TIMEOUT_SECONDS: ${CAREER_PAGE_TIMEOUT_SECONDS:-30}
+    LEARN_MIN_RATINGS: ${LEARN_MIN_RATINGS:-50}
+    LEARN_RETRAIN_NEW_RATINGS: ${LEARN_RETRAIN_NEW_RATINGS:-10}
+    UPLOAD_DIR: /app/uploads
+  extra_hosts:
+    - "host.docker.internal:host-gateway" # lets Linux containers reach an Ollama on the host
+  volumes:
+    - uploads:/app/uploads # resume files, shared by api (writes) and worker (reads)
+    - models:/home/app/.cache/huggingface # embedding model, downloaded once
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    logging: *logging
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  # FastAPI: runs database migrations, then serves the API
+  api:
+    <<: *backend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s # migrations run first
+
+  # Celery worker: executes agent tasks from the queue. Built from the `worker` target,
+  # which adds headless Chromium for the Career-Page Reader.
+  worker:
+    <<: *backend
+    build:
+      context: ./backend
+      target: worker
+    shm_size: 256m # Chromium uses /dev/shm; Docker's 64 MB default can crash it
+    command: celery -A app.worker worker --loglevel=info --concurrency=4
+    healthcheck:
+      # Asks this worker (celery@<container hostname>) to answer over Redis.
+      test: ["CMD-SHELL", "celery -A app.worker inspect ping -d celery@$$HOSTNAME --timeout 10"]
+      interval: 60s
+      timeout: 30s
+      retries: 3
+      start_period: 60s
+
+  # Celery Beat: the clock; queues the `tick` task every minute.
+  # No healthcheck: it has no endpoint to ask, and restart: unless-stopped covers crashes.
+  beat:
+    <<: *backend
+    command: celery -A app.worker beat --loglevel=info --schedule=/tmp/celerybeat-schedule
+
+  # Caddy: serves the React PWA, forwards /api to FastAPI and, with SITE_ADDRESS set to a
+  # domain, gets and renews the HTTPS certificate. The only service with open ports.
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    volumes:
+      - caddy_data:/data # certificates and ACME account: keep it, or Let's Encrypt rate limits bite
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # Nightly pg_dump (gzip) into ./backups on the host, keeping 14 days. See deploy/backup.sh.
+  backup:
+    image: pgvector/pgvector:pg16 # same Postgres version as db, so pg_dump matches
+    restart: unless-stopped
+    logging: *logging
+    entrypoint: ["bash", "/scripts/backup.sh"]
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      BACKUP_HOUR_UTC: ${BACKUP_HOUR_UTC:-3}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - ./deploy/backup.sh:/scripts/backup.sh:ro
+      - ./backups:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # --- Optional: profile "llm" -------------------------------------------------------------
+  # Local LLM used as the fallback model. Enable with COMPOSE_PROFILES=llm in .env.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      OLLAMA_KEEP_ALIVE: 30m # keep the model in RAM between judge calls in one run
+      OLLAMA_NUM_PARALLEL: "1" # 4 CPU cores: one answer at a time is fastest overall
+    volumes:
+      - ollama:/root/.ollama # downloaded models
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # One-shot: downloads the model into the ollama volume, then exits. Re-running is cheap
+  # (already-downloaded layers are skipped).
+  ollama-pull:
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    restart: "no"
+    logging: *logging
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-qwen2.5:3b}"]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  # --- Optional: profile "duckdns" ---------------------------------------------------------
+  # Updates the DuckDNS record every 5 minutes. Enable with COMPOSE_PROFILES=duckdns in .env.
+  duckdns:
+    image: curlimages/curl:latest
+    profiles: ["duckdns"]
+    restart: unless-stopped
+    logging: *logging
+    entrypoint: ["sh", "/scripts/duckdns.sh"]
+    environment:
+      DUCKDNS_DOMAIN: ${DUCKDNS_DOMAIN:-}
+      DUCKDNS_TOKEN: ${DUCKDNS_TOKEN:-}
+    volumes:
+      - ./deploy/duckdns.sh:/scripts/duckdns.sh:ro
+
+volumes:
+  pgdata:
+  uploads:
+  models:
+  caddy_data:
+  caddy_config:
+  ollama:

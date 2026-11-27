@@ -1,0 +1,7 @@
+---
+description: JobRadar project rules
+alwaysApply: true
+---
+
+Follow the rules in `CLAUDE.md` at the repo root and the plan in `docs/PLAN.md`.
+Build one milestone at a time, and tick it in the Progress list in `CLAUDE.md` when done.

@@ -1,0 +1,66 @@
+Delivered-To: jobradar.alerts@example.com
+Return-Path: <jobalerts-noreply@linkedin.com>
+From: LinkedIn Job Alerts <jobalerts-noreply@linkedin.com>
+To: Alex Sample <alex.sample@example.com>
+Subject: "software engineer": Acme Robotics - Software Engineer, Backend and more
+Date: Tue, 24 Nov 2026 14:02:11 +0000
+Message-ID: <alert-0001@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset="UTF-8"
+
+Your job alert for software engineer in United States
+3 new jobs match your preferences.
+
+Software Engineer, Backend
+Acme Robotics
+San Francisco, CA
+View job: https://www.linkedin.com/comm/jobs/view/4012345678/?trackingId=abc
+
+--b1
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><style>.x{color:red}</style><title>Job alert</title></head><body>
+<table role=3D"presentation" width=3D"100%">
+<tr><td><p>Your job alert for <b>software engineer</b> in United States</p>
+<p>3 new jobs match your preferences.</p></td></tr>
+<tr><td>
+  <table><tr>
+    <td><a href=3D"https://www.linkedin.com/comm/jobs/view/4012345678/?trackingId=3Dabc&amp;refId=3Dx"><img src=3D"https://media.example.com/logo1.png" alt=3D""></a></td>
+    <td>
+      <a href=3D"https://www.linkedin.com/comm/jobs/view/4012345678/?trackingId=3Dabc&amp;refId=3Dx">Software Engineer, Backend</a>
+      <p>Acme Robotics &middot; San Francisco, CA (Hybrid)</p>
+      <p>$140,000-$170,000 / year</p>
+      <p>Actively recruiting</p>
+      <p>Easy Apply</p>
+    </td>
+  </tr></table>
+</td></tr>
+<tr><td>
+  <table><tr>
+    <td>
+      <a href=3D"https://www.linkedin.com/comm/jobs/view/4023456789/?trackingId=3Ddef">Junior Data Engineer</a>
+      <p>Globex Analytics</p>
+      <p>Chicago, IL</p>
+      <p>2 days ago</p>
+    </td>
+  </tr></table>
+</td></tr>
+<tr><td>
+  <table><tr>
+    <td>
+      <a href=3D"https://www.linkedin.com/comm/jobs/view/4034567890/?trackingId=3Dghi">Machine Learning Engineer I</a>
+      <p>Initech &middot; United States (Remote)</p>
+      <p>Be an early applicant</p>
+    </td>
+  </tr></table>
+</td></tr>
+<tr><td><a href=3D"https://www.linkedin.com/comm/jobs/search?keywords=3Dsoftware">See all jobs</a></td></tr>
+<tr><td><a href=3D"https://www.linkedin.com/comm/psettings/email-unsubscribe">Unsubscribe</a></td></tr>
+</table>
+</body></html>
+
+--b1--

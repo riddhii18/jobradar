@@ -1,0 +1,78 @@
+{
+ "jobPostingInfo": {
+  "id": "47d686bc45381006b328d26d30be0000",
+  "title": "Power Architecture Engineer",
+  "jobDescription": "<p>NVIDIA has continuously reinvented itself. Our invention of the GPU sparked the growth of the PC gaming market, redefined modern computer graphics, and revolutionized parallel computing. Today, research in artificial intelligence is booming worldwide, which calls for highly scalable and massively parallel computation horsepower that NVIDIA GPUs excel. </p><br /><p>NVIDIA is a “learning machine” that constantly evolves by adapting to new opportunities that are hard to solve, that only we can address, and that matter to the world. This is our life’s work , to amplify human creativity and intelligence. As an NVIDIAN, you’ll be immersed in a diverse, supportive environment where everyone is inspired to do their best work. Come join our diverse team and see how you can make a lasting impact on the world! </p><br /><p><b>What you’ll be doing:</b>  </p><ul><li>Be part of NVIDIA Power Architecture Group that owns end-to-end power aspects such as - ASIC power analysis, power architecture, low power design, power-aware verification, advanced power methodologies, UPF methodologies, power feature bring-up on silicon, and post-Si power correlation for NVIDIA&#39;s family of products. </li><li>Contributing to power analysis by helping to architect, develop, verify &amp; correlate power estimation models/tools for NVIDIA&#39;s products </li><li>Be part of the team that architects &amp; designs system-level power features for optimizing the dynamic and leakage power dissipation for different usecases.  </li><li>Work on power verification which includes structural, functional &amp; power aware verification of power features of NVIDIA products by coming up with test plans, write testcases, build test bench components like Monitors, assertions and coverage points &amp; own verification convergence across RTL, Gates and Silicon.  </li><li>Validate the effectiveness of the power features on silicon, conduct studies and contribute to the Performance/Watt improvement ideas.  </li><li>Help build power management solutions and drive innovation in energy efficiency across NVIDIA’s product portfolio.  </li></ul><br /><p><b>What we need to see: </b> </p><ul><li>B.Tech./M.Tech with 1&#43; years of experience related to Power such as Power analysis, Power Design, Power Aware Verification, UPF methodologies and Power Correlation </li><li>Strong fundamentals in power including transistor-level leakage/dynamic characteristics of VLSI circuits  </li><li>Strong fundamentals in digital design and verilog </li><li>Familiarity with low power design techniques such as multi-VT, Clock gating, Power gating, Voltage Islands and Dynamic Voltage-Frequency Scaling (DVFS)  </li><li>Good background in power estimation techniques, flows and algorithms  </li><li>Knowledge of power intent formats - UPF/CPF or similar </li><li>Experience in Static Power check tools like VCLP/CLP or similar &amp; Dynamic Power verification tools like VCS-NLP or equivalent </li></ul><br /><p><b>Ways to stand out from the crowd: </b> </p><ul><li>Good debugging and problem-solving skills </li><li>Strong communication skills and ability &amp; desire to work as a great teammate </li><li>Good programming skills - Python preferred (Good skills with object-oriented programming &amp; design) preferred.  </li><li>Exposure to Power analysis tools (such as PTPX, EPS) or exposure to lab setups for power measurements like scope/DAQ with ability to analyze board level power issues is a plus  </li></ul><br /><p>With competitive salaries and a generous benefits package, NVIDIA is widely considered to be one of the most desirable employers in the world. We are an equal opportunity employer and value diversity at our company. We do not discriminate on the basis of race, religion, color, national origin, gender, sexual orientation, age, marital status, veteran status, or disability status.  </p><p style=\"text-align:inherit\"></p><p style=\"text-align:inherit\"></p><p style=\"text-align:inherit\"></p><p style=\"text-align:inherit\"></p>",
+  "location": "India, Bengaluru",
+  "postedOn": "Posted Today",
+  "startDate": "2026-11-27",
+  "timeType": "Full time",
+  "jobReqId": "JR2030662",
+  "jobPostingId": "Power-Architecture-Engineer_JR2030662",
+  "jobPostingSiteId": "NVIDIAExternalCareerSite",
+  "country": {
+   "descriptor": "India",
+   "id": "c4f78be1a8f14da0ab49ce1162348a5e"
+  },
+  "canApply": true,
+  "posted": true,
+  "includeResumeParsing": true,
+  "jobRequisitionLocation": {
+   "descriptor": "India, Bengaluru",
+   "country": {
+    "descriptor": "India",
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "alpha2Code": "IN"
+   }
+  },
+  "externalUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Bengaluru/Power-Architecture-Engineer_JR2030662",
+  "questionnaireId": "2f2764b3a82910064296831695150000"
+ },
+ "hiringOrganization": {
+  "name": "IN01 NVIDIA Graphics Bengaluru",
+  "url": ""
+ },
+ "similarJobs": [
+  {
+   "title": "Power Architecture Engineer",
+   "externalPath": "/job/India-Bengaluru/Power-Architecture-Engineer_JR2010141-1",
+   "timeType": "Full time",
+   "locationsText": "India, Bengaluru",
+   "postedOn": "Posted Today",
+   "startDate": "2026-11-26"
+  },
+  {
+   "title": "Power Architecture Engineer",
+   "externalPath": "/job/India-Bengaluru/Power-Architecture-Engineer_JR2005131",
+   "timeType": "Full time",
+   "locationsText": "India, Bengaluru",
+   "postedOn": "Posted Today",
+   "startDate": "2026-11-26"
+  },
+  {
+   "title": "Power Architecture Engineer",
+   "externalPath": "/job/India-Bengaluru/Power-Architecture-Engineer_JR2028991",
+   "timeType": "Full time",
+   "locationsText": "India, Bengaluru",
+   "postedOn": "Posted Today",
+   "startDate": "2026-11-26"
+  },
+  {
+   "title": "Chip Power Estimation Engineer",
+   "externalPath": "/job/India-Bengaluru/Chip-Power-Estimation-Engineer_JR2025565",
+   "timeType": "Full time",
+   "locationsText": "India, Bengaluru",
+   "postedOn": "Posted 30+ Days Ago",
+   "startDate": "2026-09-11"
+  },
+  {
+   "title": "ASIC Design Engineer, BOOT and Power Management",
+   "externalPath": "/job/India-Bengaluru/ASIC-Design-Engineer--BOOT-and-Power-Management_JR2028799-1",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 30 Days Ago",
+   "startDate": "2026-10-27"
+  }
+ ],
+ "userAuthenticated": false
+}

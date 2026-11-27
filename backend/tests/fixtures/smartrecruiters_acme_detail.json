@@ -1,0 +1,27 @@
+{
+ "_note": "Written from the provider's API documentation for tests; not recorded (see the collector docstring).",
+ "id": "744000012345",
+ "name": "Backend Software Engineer",
+ "postingUrl": "https://jobs.smartrecruiters.com/AcmeCorp/744000012345-backend-software-engineer",
+ "applyUrl": "https://jobs.smartrecruiters.com/AcmeCorp/744000012345-backend-software-engineer?oga=true",
+ "jobAd": {
+  "sections": {
+   "companyDescription": {
+    "title": "Company Description",
+    "text": "<p>Acme builds rockets.</p>"
+   },
+   "jobDescription": {
+    "title": "Job Description",
+    "text": "<p>Build <b>Python</b> services.</p><ul><li>APIs</li></ul>"
+   },
+   "qualifications": {
+    "title": "Qualifications",
+    "text": "<p>2+ years with PostgreSQL.</p>"
+   },
+   "additionalInformation": {
+    "title": "Additional Information",
+    "text": ""
+   }
+  }
+ }
+}

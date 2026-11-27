@@ -1,0 +1,33 @@
+{
+ "total": 2000,
+ "jobPostings": [
+  {
+   "title": "Power Architecture Engineer",
+   "externalPath": "/job/India-Bengaluru/Power-Architecture-Engineer_JR2030662",
+   "locationsText": "India, Bengaluru",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR2030662"
+   ]
+  },
+  {
+   "title": "Senior Global Procurement Manager",
+   "externalPath": "/job/Israel-Yokneam/Senior-Global-Procurement-Manager_JR2030392",
+   "locationsText": "Israel, Yokneam",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR2030392"
+   ]
+  },
+  {
+   "title": "Senior Material Procurement Manager",
+   "externalPath": "/job/Israel-Yokneam/Senior-Material-Procurement-Manager_JR2030393-1",
+   "locationsText": "Israel, Yokneam",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR2030393"
+   ]
+  }
+ ],
+ "userAuthenticated": false
+}

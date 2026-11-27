@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: jobradar
+          POSTGRES_PASSWORD: jobradar
+          POSTGRES_DB: jobradar
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U jobradar" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://jobradar:jobradar@localhost:5432/jobradar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Migrations apply to a real Postgres
+        run: uv run alembic upgrade head
+      - name: Tests
+        run: uv run pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Tests
+        run: npm test
+      - name: Build (type-check + bundle)
+        run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compose files are valid (base, dev, optional profiles)
+        run: |
+          cp .env.example .env
+          docker compose config -q
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml config -q
+          docker compose --profile llm --profile duckdns config -q
+      - name: Images build for linux/amd64 (no push)
+        # The server is arm64; every base image and the torch CPU wheel are multi-arch, so
+        # an amd64 build here catches Dockerfile and dependency errors cheaply. `worker` is
+        # its own Dockerfile target (adds Playwright's Chromium).
+        env:
+          DOCKER_DEFAULT_PLATFORM: linux/amd64
+        run: docker compose build api worker web

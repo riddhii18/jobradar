@@ -1,0 +1,38 @@
+# Caddy serves the built React app and forwards /api to FastAPI.
+# SITE_ADDRESS ":80" = plain HTTP on any host name (local). Set it to a domain such as
+# "jobradar.duckdns.org" and Caddy gets a Let's Encrypt certificate and serves HTTPS.
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	# Security headers on every response.
+	header {
+		# HTTPS only for a year (browsers ignore this header on plain http://localhost).
+		Strict-Transport-Security "max-age=31536000"
+		# Don't guess content types; don't send our URLs to other sites; no framing.
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# Only our own scripts, styles, images and API. 'unsafe-inline' for styles only:
+		# React sets some inline style attributes. No third-party anything.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		# Don't advertise the server software.
+		-Server
+	}
+
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		root * /srv
+		# Hashed build files never change, so phones may cache them for a year.
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+		# The service worker, manifest and page must be re-checked so updates arrive.
+		@fresh path /sw.js /manifest.webmanifest /index.html /
+		header @fresh Cache-Control "no-cache"
+		# Single-page app: unknown paths (e.g. /jobs/12) get index.html.
+		try_files {path} /index.html
+		file_server
+	}
+}

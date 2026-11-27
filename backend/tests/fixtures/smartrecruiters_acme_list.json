@@ -1,0 +1,52 @@
+{
+ "_note": "Written from the provider's API documentation for tests; not recorded (see the collector docstring).",
+ "offset": 0,
+ "limit": 100,
+ "totalFound": 2,
+ "content": [
+  {
+   "id": "744000012345",
+   "name": "Backend Software Engineer",
+   "uuid": "a1",
+   "refNumber": "R-1",
+   "company": {
+    "identifier": "AcmeCorp",
+    "name": "Acme Corp"
+   },
+   "releasedDate": "2026-11-20T10:00:00.000Z",
+   "location": {
+    "city": "Austin",
+    "region": "TX",
+    "country": "us",
+    "remote": false
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "ref": "https://api.smartrecruiters.com/v1/companies/AcmeCorp/postings/744000012345"
+  },
+  {
+   "id": "744000012346",
+   "name": "Data Engineer",
+   "uuid": "a2",
+   "refNumber": "R-2",
+   "company": {
+    "identifier": "AcmeCorp",
+    "name": "Acme Corp"
+   },
+   "releasedDate": "2026-11-18T10:00:00.000Z",
+   "location": {
+    "city": "",
+    "region": "",
+    "country": "us",
+    "remote": true
+   },
+   "typeOfEmployment": {
+    "id": "contract",
+    "label": "Contract"
+   },
+   "ref": "https://api.smartrecruiters.com/v1/companies/AcmeCorp/postings/744000012346"
+  }
+ ]
+}

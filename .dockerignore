@@ -1,0 +1,9 @@
+# Only the frontend image builds from the repo root; keep its context small.
+.git
+.env
+backend
+**/node_modules
+frontend/dist
+frontend/dev-dist
+backups
+deploy

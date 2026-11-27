@@ -1,0 +1,22 @@
+From: LinkedIn <jobs-noreply@linkedin.com>
+To: Alex Sample <alex.sample@example.com>
+Subject: New jobs similar to Software Engineer at Acme Robotics
+Date: Wed, 25 Nov 2026 09:15:00 +0000
+Message-ID: <alert-0002@example.com>
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+
+<html><body>
+<div>
+  <div class="job-card">
+    <a href="https://www.linkedin.com/jobs/view/software-engineer-new-grad-at-umbrella-4045678901?refId=1">Software Engineer - New Grad 2027</a>
+    <div>Umbrella Health</div>
+    <div>Boston, MA</div>
+    <div>1 school alum works here</div>
+  </div>
+  <div class="job-card">
+    <a href="https://www.linkedin.com/comm/jobs/view/4012345678/">Software Engineer, Backend</a>
+    <div>Acme Robotics &middot; San Francisco, CA (Hybrid)</div>
+  </div>
+</div>
+</body></html>

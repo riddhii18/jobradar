@@ -1,0 +1,50 @@
+{
+ "_note": "Written from the provider's API documentation for tests; not recorded (see the collector docstring).",
+ "LanguageCode": "EN",
+ "SearchParameters": {},
+ "SearchResult": {
+  "SearchResultCount": 1,
+  "SearchResultCountAll": 1,
+  "SearchResultItems": [
+   {
+    "MatchedObjectId": "812345600",
+    "MatchedObjectDescriptor": {
+     "PositionID": "CISA-12345-DE",
+     "PositionTitle": "IT Specialist (APPSW)",
+     "PositionURI": "https://www.usajobs.gov:443/GetJob/ViewDetails/812345600",
+     "ApplyURI": [
+      "https://www.usajobs.gov:443/GetJob/ViewDetails/812345600?PostingChannelID="
+     ],
+     "PositionLocationDisplay": "Arlington, Virginia",
+     "OrganizationName": "Cybersecurity and Infrastructure Security Agency",
+     "DepartmentName": "Department of Homeland Security",
+     "PositionSchedule": [
+      {
+       "Name": "Full-time",
+       "Code": "1"
+      }
+     ],
+     "PositionRemuneration": [
+      {
+       "MinimumRange": "86962.0",
+       "MaximumRange": "113047.0",
+       "RateIntervalCode": "PA",
+       "Description": "Per Year"
+      }
+     ],
+     "PublicationStartDate": "2026-11-20T00:00:00.0000",
+     "ApplicationCloseDate": "2026-12-04T23:59:59.9970",
+     "UserArea": {
+      "Details": {
+       "JobSummary": "Develop and maintain agency software.",
+       "MajorDuties": [
+        "Write Python code.",
+        "Review designs."
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}
